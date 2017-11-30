@@ -1,4 +1,4 @@
-##Authority 
+### Authority 
 The authority information, required by all Web Service operations, combines authentication and configuration:
    
        `$auth = new RoomsXMLAuthentication();
