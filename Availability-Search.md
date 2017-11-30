@@ -12,3 +12,13 @@ The authority information, required by all Web Service operations, combines auth
         $auth->setDebugMode(true);//optional
         $auth->setTestMode(true);//optional
         $availability = new AvailabilitySearch($auth);`
+
+
+ ### HotelStayDetails  
+The HotelStayDetails XML structure is used in availability search and booking operations to describe the time period and room requirements for a booking
+
+        $hotelStayDetails = new HotelStayDetails();
+        $hotelStayDetails->setArrivalDate(new \DateTime("+2 weeks"));
+        $hotelStayDetails->setNationality('EG');
+        $hotelStayDetails->setNights(4);
+        $hotelStayDetails->setRoomsDetails(array(['adult' => 2, 'child' => 0])); 
