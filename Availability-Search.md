@@ -23,10 +23,19 @@ The HotelStayDetails XML structure is used in availability search and booking op
         $hotelStayDetails->setNights(4);
         $hotelStayDetails->setRoomsDetails(array(['adult' => 2, 'child' => 0])); 
 
+### HotelSearchCriteria  (_**Optional**_)
+The hotel search criteria XML structure is a collection of optional elements to narrow down the set of hotels returned. 
+
+        $hotelCriteria = new HotelSearchCriteria();
+        $hotelCriteria->setMinStars(3);
+        $hotelCriteria->setMaxPrice(1400);
+
 ### AvailabilitySearchResult
 
         $availability = new AvailabilitySearch($auth);
         $availability->setRegionId(16294);//or $availability->setHotelId(*id*);
         $availability->setHotelStayDetails($hotelStayDetails);
+        $availability->setHotelSearchCriteria($hotelCriteria);
+
         /** @var AvailabilitySearchResult $availabilities */
         $availabilities = $availability->checkAvailability();
