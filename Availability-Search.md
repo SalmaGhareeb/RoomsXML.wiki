@@ -22,3 +22,11 @@ The HotelStayDetails XML structure is used in availability search and booking op
         $hotelStayDetails->setNationality('EG');
         $hotelStayDetails->setNights(4);
         $hotelStayDetails->setRoomsDetails(array(['adult' => 2, 'child' => 0])); 
+
+### AvailabilitySearchResult
+
+        $availability = new AvailabilitySearch($auth);
+        $availability->setRegionId(16294);//or $availability->setHotelId(*id*);
+        $availability->setHotelStayDetails($hotelStayDetails);
+        /** @var AvailabilitySearchResult $availabilities */
+        $availabilities = $availability->checkAvailability();
